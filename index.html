@@ -728,6 +728,8 @@
       let startedAt = performance.now();
       let lastFocus = null;
       let frameId;
+      let lastFrameTime = 0;
+      const frameInterval = 1000 / 30;
 
       function random(min, max) {
         return min + Math.random() * (max - min);
@@ -922,6 +924,11 @@
       }
 
       function draw(now) {
+        if (!reducedMotion && now - lastFrameTime < frameInterval) {
+          frameId = requestAnimationFrame(draw);
+          return;
+        }
+        lastFrameTime = now;
         const elapsed = (now - startedAt) / 1000;
         ctx.clearRect(0, 0, width, height);
         dinoCtx.clearRect(0, 0, width, height);
